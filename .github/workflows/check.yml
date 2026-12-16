@@ -1,0 +1,38 @@
+name: Check both clients
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SDK: ${{ github.workspace }}/local-sdk
+      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwayland-dev libxkbcommon-dev xkb-data qrencode desktop-file-utils openjdk-21-jdk-headless
+          echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+      - name: Desktop
+        working-directory: desktop
+        run: |
+          cargo fmt --check
+          cargo test --locked --release
+          cargo build --locked --release
+          cp target/release/hypremote ../hypremote
+      - name: Android debug and loopback tests
+        run: |
+          mkdir -p "$SDK"
+          (cd "$SDK" && bash ../android/get-tools.sh)
+          bash android/build.sh
+          bash tests/run.sh
+      - name: Validate launcher and archive
+        run: |
+          bash packaging/linux.sh
+          HOME="$RUNNER_TEMP/test profile" XDG_DATA_HOME="$RUNNER_TEMP/data" bash install.sh
+          "$RUNNER_TEMP/test profile/.local/bin/hypremote" --version
