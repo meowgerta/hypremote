@@ -1,0 +1,21 @@
+hypremote for Android — third-party components
+
+Kotlin standard library 2.0.21
+Copyright JetBrains s.r.o. and Kotlin Programming Language contributors
+https://github.com/JetBrains/kotlin
+
+ZXing core 3.5.3
+Copyright ZXing authors
+https://github.com/zxing/zxing
+
+Material Symbols Rounded (selected icons, including adaptations)
+Copyright Google LLC
+https://github.com/google/material-design-icons
+
+These components are distributed under Apache License 2.0.
+The license text is bundled in MaterialSymbols-LICENSE.txt.
+
+Google Sans (subset)
+Copyright 2025 The Google Sans Project Authors
+https://github.com/googlefonts/googlesans
+SIL Open Font License 1.1 — see OFL.txt.
