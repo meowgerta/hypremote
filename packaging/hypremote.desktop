@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=hypremote
+GenericName=Android remote control
+GenericName[ru]=Пульт для ПК
+Comment=Control your computer from an Android phone
+Comment[ru]=Управление компьютером с телефона по локальной сети
+Exec=hypremote
+Icon=hypremote
+Terminal=false
+StartupNotify=false
+StartupWMClass=hypremote
+Categories=Utility;GTK;
+Keywords=remote;Android;Hyprland;mouse;keyboard;touchpad;
+Keywords[ru]=пульт;телефон;клавиатура;мышь;тачпад;управление;
+Actions=Pair;
+
+[Desktop Action Pair]
+Name=Start in pairing mode
+Name[ru]=Запустить с QR-кодом
+Exec=hypremote --pair
